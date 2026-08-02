@@ -1,0 +1,6 @@
+github.com/speedyhoon/brwsr v1.0.0 h1:kF9f2n61QsM1HnUW53GmapPuoxLq8v4Zgn74kmOptlk=
+github.com/speedyhoon/brwsr v1.0.0/go.mod h1:HObwru7w7CEozCSMImvGOBC8uZ0KlGobvzLi1uOtGyM=
+github.com/speedyhoon/cnst v0.0.0-20260206045209-9a53ffbbe39b h1:LfwUtG7C4luyW0hAMM2khgYCtbHLxyScCEZiXgSO+4g=
+github.com/speedyhoon/cnst v0.0.0-20260206045209-9a53ffbbe39b/go.mod h1:xUi0SzlHkZs069+ZTlU4QXRCz0X7O+mxN85qjl5fcoM=
+github.com/speedyhoon/cnst/hdr v0.0.0-20260206045209-9a53ffbbe39b h1:fd3+Ci5YFxzUp1/wvZp/WroufmlexCr6DhlQQOCa1OQ=
+github.com/speedyhoon/cnst/hdr v0.0.0-20260206045209-9a53ffbbe39b/go.mod h1:Bl/19eiNcvuWHCpiYXIluip0lJlDCCDJBgojejkYxTA=
