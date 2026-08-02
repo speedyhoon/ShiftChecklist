@@ -26,12 +26,9 @@ function fmtDate(iso) {
 }
 
 async function loadTasks() {
-	try {
-		const res = await window.storage.get(STORAGE_KEY, true);
-		tasks = res ? JSON.parse(res.value) : [];
-	} catch (e) {
-		tasks = [];
-	}
+	const data = localStorage.getItem(STORAGE_KEY)
+	tasks = data ? JSON.parse(data) : [];
+
 	loaded = true;
 	document.getElementById(idLoading).hidden = true;
 	document.querySelectorAll('details[hidden]').forEach(element => {
@@ -42,11 +39,7 @@ async function loadTasks() {
 
 async function saveTasks() {
 	render();
-	try {
-		await window.storage.set(STORAGE_KEY, JSON.stringify(tasks), true);
-	} catch (e) {
-		console.error('Save failed', e);
-	}
+	localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
 }
 
 function addTask(text, date) {
