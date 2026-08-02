@@ -45,20 +45,20 @@ function addTask(text, date) {
 	render();
 }
 
-function toggleDone(id) {
+window.toggleDone = function (id) {
 	const t = tasks.find(t => t.id === id);
 	if (t) t.done = !t.done;
 	saveTasks();
 	render();
 }
 
-function deleteTask(id) {
+window.deleteTask = function (id) {
 	tasks = tasks.filter(t => t.id !== id);
 	saveTasks();
 	render();
 }
 
-function clearCompleted() {
+window.clearCompleted = function () {
 	tasks.forEach(t => {
 		t.done = false;
 	});
@@ -66,7 +66,7 @@ function clearCompleted() {
 	render();
 }
 
-function backupCSV() {
+window.backupCSV = function () {
 	const rows = [['Task', 'Date', 'Done']];
 	tasks.forEach(t => {
 		rows.push([t.text, t.date || '', t.done ? 'Yes' : 'No']);
@@ -164,10 +164,6 @@ window.submitAdd = function (section) {
 	showAddFor = null;
 };
 
-window.toggleDone = toggleDone;
-window.deleteTask = deleteTask;
-window.clearCompleted = clearCompleted;
-window.backupCSV = backupCSV;
 window.toggleManage = function (element) {
 	manageMode = !manageMode;
 
