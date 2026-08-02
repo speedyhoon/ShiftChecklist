@@ -6,7 +6,6 @@ const cssManageOn = 'manage-on';
 
 let tasks = [];
 let manageMode = false;
-let showAddFor = null;
 let loaded = false;
 
 function todayISO() {
@@ -151,7 +150,6 @@ window.submitAdd = function (form) {
 	const dateElement = form.elements[nameTaskDue];
 	addTask(form.elements[nameTaskName].value, dateElement ? dateElement.value : null)
 	form.elements[nameTaskName].value = '';
-	showAddFor = null;
 	event.preventDefault();
 };
 
