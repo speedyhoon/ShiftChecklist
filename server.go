@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"github.com/speedyhoon/brwsr"
 	"github.com/speedyhoon/cnst/hdr"
 	"log"
@@ -8,6 +9,8 @@ import (
 )
 
 func main() {
+	fmt.Println("Starting Shift Checklist…")
+
 	http.HandleFunc("/", fileServer)
 
 	_ = brwsr.Open("http://localhost:9994/html/shiftTasks.html")
