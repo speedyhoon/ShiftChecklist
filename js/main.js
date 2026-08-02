@@ -168,8 +168,12 @@ window.toggleDone = toggleDone;
 window.deleteTask = deleteTask;
 window.clearCompleted = clearCompleted;
 window.backupCSV = backupCSV;
-window.toggleManage = function () {
+window.toggleManage = function (element) {
 	manageMode = !manageMode;
+
+	const manageClass = 'manage-on';
+	manageMode ? element.classList.add(manageClass) : element.classList.remove(manageClass);
+
 	render();
 };
 
@@ -214,16 +218,6 @@ function render() {
 				${addFormHtml('upcoming')}
 			</div>
 		</section>
-
-		<footer>
-			<button class="ghost-btn" onclick="clearCompleted()">Clear ticks</button>
-			<div class="footer-group">
-				<button class="ghost-btn" onclick="backupCSV()">Backup</button>
-				<button class="ghost-btn ${manageMode ? 'manage-on' : ''}" onclick="toggleManage()">
-					${manageMode ? 'Done' : 'Manage'}
-				</button>
-			</div>
-		</footer>
 	`;
 }
 

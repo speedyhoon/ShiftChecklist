@@ -284,7 +284,7 @@ footer{
 	justify-content: space-between;
 	gap: 12px;
 }
-.ghost-btn{
+footer button{
 	background: none;
 	border: 2px solid var(--card-line);
 	color: var(--ink-soft);
@@ -294,9 +294,15 @@ footer{
 	font-weight: 600;
 	cursor: pointer;
 }
-.ghost-btn:hover{
+footer button:hover{
 	border-color: var(--sage);
 	color: var(--sage);
+}
+.manage-btn:before{
+	content: 'Manage';
+}
+.manage-on:before{
+	content: 'Done';
 }
 .manage-on{
 	border-color: var(--rust);
