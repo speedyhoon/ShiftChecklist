@@ -11,7 +11,7 @@
 	--rust: #ff9270;
 	--rust-bg: #3d1c10;
 	--focus: #ffd84d;
-	--del_visibility: hidden;
+	--manage: hidden;
 }
 *{
 	box-sizing: border-box;
@@ -196,11 +196,11 @@ button:focus-visible, input:focus-visible{
 	line-height: 1;
 	padding: 4px 8px;
 	opacity: 0.85;
-	visibility: var(--del_visibility);
-}
-.del:hover{
-	opacity: 1;
-	color: var(--rust);
+	visibility: var(--manage);
+	&:hover{
+		opacity: 1;
+		color: var(--rust);
+	}
 }
 
 .card-list:empty{
