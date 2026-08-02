@@ -109,7 +109,7 @@ body > details{
 
 .card{
 	background: var(--card);
-	border: 1.5px solid var(--card-line);
+	border: 1px solid var(--card-line);
 	border-radius: 14px;
 	overflow: hidden;
 }
@@ -118,7 +118,7 @@ body > details{
 	align-items: flex-start;
 	gap: 14px;
 	padding: 16px;
-	border-bottom: 1.5px solid var(--card-line);
+	border-bottom: 1px solid var(--card-line);
 }
 .row:last-child{
 	border-bottom: none;
@@ -163,7 +163,7 @@ body > details{
 	min-width: 0;
 }
 .row-text .label{
-	font-size: 16.5px;
+	font-size: 16px;
 	line-height: 1.45;
 	color: var(--ink);
 }
@@ -175,7 +175,7 @@ body > details{
 .tag{
 	display: inline-block;
 	margin-top: 6px;
-	font-size: 12.5px;
+	font-size: 12px;
 	padding: 3px 10px;
 	border-radius: 20px;
 	font-weight: 700;
@@ -230,7 +230,7 @@ body > details{
 	cursor: pointer;
 	list-style: none;
 	padding: 14px 16px;
-	border-top: 1.5px solid var(--card-line);
+	border-top: 1px solid var(--card-line);
 }
 .card summary:before{
 	content: '+ Add task';
@@ -238,7 +238,7 @@ body > details{
 details form{
 	display: flex;
 	padding: 14px 16px;
-	border-top: 1.5px solid var(--card-line);
+	border-top: 1px solid var(--card-line);
 	gap: 10px;
 	flex-direction: column;
 }
