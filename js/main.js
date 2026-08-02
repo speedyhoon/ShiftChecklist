@@ -193,7 +193,7 @@ function render() {
 	app.innerHTML = `
 		<section aria-label="Today's tasks">
 			<div class="section-head">
-				<h2>Today</h2>
+				<h2>TODAY</h2>
 				<span class="count">${doneCount}/${todayList.length} done</span>
 			</div>
 			<div class="card">
@@ -204,7 +204,7 @@ function render() {
 
 		<section aria-label="Upcoming tasks">
 			<div class="section-head">
-				<h2>Coming up</h2>
+				<h2>COMING UP</h2>
 			</div>
 			<div class="card">
 				<div class="card-list scheduled">${upcomingRows}</div>
