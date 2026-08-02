@@ -9,6 +9,12 @@ function todayISO() {
 	return d.toISOString().slice(0, 10);
 }
 
+function tomorrowISO() {
+	const d = new Date();
+	d.setDate(d.getDate() + 1);
+	return d.toISOString().slice(0, 10);
+}
+
 function fmtDate(iso) {
 	const d = new Date(iso + 'T00:00:00');
 	return d.toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
@@ -130,7 +136,7 @@ function addFormHtml(section) {
 	const open = showAddFor === section ? 'open' : '';
 	const dateField = section === 'today'
 		? ''
-		: `<input type="date" id="date-${section}" min="${todayISO()}" aria-label="Due date">`;
+		: `<input type="date" id="date-${section}" min="${todayISO()}" value="${tomorrowISO()}" aria-label="Due date">`;
 	return `
 		<button class="add-toggle" onclick="toggleAddForm('${section}')" aria-expanded="${showAddFor === section}">+ Add task</button>
 		<div class="add-form ${open}" id="form-${section}">
