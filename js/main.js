@@ -26,6 +26,7 @@ async function loadTasks() {
 }
 
 async function saveTasks() {
+	render();
 	try {
 		await window.storage.set(STORAGE_KEY, JSON.stringify(tasks), true);
 	} catch (e) {
@@ -42,20 +43,17 @@ function addTask(text, date) {
 		done: false
 	});
 	saveTasks();
-	render();
 }
 
 window.toggleDone = function (id) {
 	const t = tasks.find(t => t.id === id);
 	if (t) t.done = !t.done;
 	saveTasks();
-	render();
 }
 
 window.deleteTask = function (id) {
 	tasks = tasks.filter(t => t.id !== id);
 	saveTasks();
-	render();
 }
 
 window.clearCompleted = function () {
@@ -63,7 +61,6 @@ window.clearCompleted = function () {
 		t.done = false;
 	});
 	saveTasks();
-	render();
 }
 
 window.backupCSV = function () {
