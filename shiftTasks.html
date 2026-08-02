@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Shift Checklist</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root{
+			--bg: #000;
+			--card: #121212;
+			--card-line: #3d3d3b;
+			--ink: #f5f5f2;
+			--ink-soft: #c7c7c2;
+			--sage: #8fd19e;
+			--sage-bg: #163821;
+			--ochre: #f2c05c;
+			--ochre-bg: #3d2e0c;
+			--rust: #ff9270;
+			--rust-bg: #3d1c10;
+			--focus: #ffd84d;
+		}
+		*{
+			box-sizing: border-box;
+		}
+		body{
+			margin: 0;
+			background: var(--bg);
+			color: var(--ink);
+			font-family: 'Inter', system-ui, sans-serif;
+			min-height: 100vh;
+			-webkit-tap-highlight-color: transparent;
+		}
+		.wrap{
+			max-width: 640px;
+			margin: 0 auto;
+			padding: 28px 20px 90px;
+		}
+
+		header{
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 16px;
+			margin-bottom: 6px;
+		}
+		h1{
+			font-family: 'Fraunces', serif;
+			font-weight: 700;
+			font-size: 32px;
+			letter-spacing: -0.01em;
+			margin: 0;
+			color: var(--ink);
+		}
+		.sub{
+			color: var(--ink-soft);
+			font-size: 15px;
+			margin: 8px 0 0;
+			max-width: 34ch;
+			line-height: 1.45;
+		}
+
+		.ring-wrap{
+			position: relative;
+			width: 60px;
+			height: 60px;
+			flex-shrink: 0;
+		}
+		.ring-wrap svg{
+			transform: rotate(-90deg);
+		}
+		.ring-label{
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 13px;
+			font-weight: 700;
+			color: var(--sage);
+		}
+
+		section{
+			margin-top: 32px;
+		}
+		.section-head{
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			margin-bottom: 10px;
+		}
+		.section-head h2{
+			font-family: 'Fraunces', serif;
+			font-weight: 600;
+			font-size: 18px;
+			margin: 0;
+			text-transform: uppercase;
+			letter-spacing: 0.07em;
+			color: var(--ink-soft);
+		}
+		.count{
+			font-size: 14px;
+			color: var(--ink-soft);
+		}
+
+		.card{
+			background: var(--card);
+			border: 1.5px solid var(--card-line);
+			border-radius: 14px;
+			overflow: hidden;
+		}
+		.row{
+			display: flex;
+			align-items: flex-start;
+			gap: 14px;
+			padding: 16px;
+			border-bottom: 1.5px solid var(--card-line);
+		}
+		.row:last-child{
+			border-bottom: none;
+		}
+
+		.check{
+			appearance: none;
+			-webkit-appearance: none;
+			width: 28px;
+			height: 28px;
+			border-radius: 8px;
+			border: 2px solid #8a8a85;
+			background: #000;
+			flex-shrink: 0;
+			margin-top: 1px;
+			cursor: pointer;
+			position: relative;
+			transition: background .15s, border-color .15s;
+		}
+		.check:checked{
+			background: var(--sage);
+			border-color: var(--sage);
+		}
+		.check:checked::after{
+			content: '';
+			position: absolute;
+			left: 9px;
+			top: 4px;
+			width: 7px;
+			height: 13px;
+			border: solid #000;
+			border-width: 0 3px 3px 0;
+			transform: rotate(40deg);
+		}
+		.check:focus-visible, button:focus-visible, input:focus-visible{
+			outline: 3px solid var(--focus);
+			outline-offset: 2px;
+		}
+
+		.row-text{
+			flex: 1;
+			min-width: 0;
+		}
+		.row-text .label{
+			font-size: 16.5px;
+			line-height: 1.45;
+			color: var(--ink);
+		}
+		.done .label{
+			color: var(--ink-soft);
+			text-decoration: line-through;
+			text-decoration-color: #8a8a85;
+		}
+		.tag{
+			display: inline-block;
+			margin-top: 6px;
+			font-size: 12.5px;
+			padding: 3px 10px;
+			border-radius: 20px;
+			font-weight: 700;
+			letter-spacing: 0.01em;
+		}
+		.tag.upcoming{
+			background: var(--ochre-bg);
+			color: var(--ochre);
+		}
+		.tag.overdue{
+			background: var(--rust-bg);
+			color: var(--rust);
+		}
+
+		.del{
+			background: none;
+			border: 2px solid transparent;
+			color: var(--ink-soft);
+			cursor: pointer;
+			font-size: 20px;
+			line-height: 1;
+			padding: 4px 8px;
+			opacity: 0.85;
+			border-radius: 8px;
+		}
+		.del:hover{
+			opacity: 1;
+			color: var(--rust);
+		}
+
+		.empty{
+			padding: 24px 16px;
+			color: var(--ink-soft);
+			font-size: 15px;
+			font-style: italic;
+		}
+
+		.add-toggle{
+			width: 100%;
+			text-align: left;
+			background: none;
+			border: none;
+			color: var(--sage);
+			font-weight: 700;
+			font-size: 15px;
+			cursor: pointer;
+			padding: 14px 16px;
+			border-top: 1.5px solid var(--card-line);
+		}
+		.add-form{
+			display: none;
+			padding: 14px 16px;
+			border-top: 1.5px solid var(--card-line);
+			gap: 10px;
+			flex-direction: column;
+		}
+		.add-form.open{
+			display: flex;
+		}
+		.add-form input[type='text']{
+			flex: 1;
+			border: 2px solid var(--card-line);
+			border-radius: 8px;
+			padding: 12px 14px;
+			font-size: 15px;
+			font-family: inherit;
+			background: #000;
+			color: var(--ink);
+		}
+		.add-form input[type='text']::placeholder{
+			color: #7a7a75;
+		}
+		.add-form-row{
+			display: flex;
+			gap: 10px;
+		}
+		.add-form input[type='date']{
+			border: 2px solid var(--card-line);
+			border-radius: 8px;
+			padding: 10px;
+			font-size: 14px;
+			font-family: inherit;
+			color: var(--ink);
+			background: #000;
+			color-scheme: dark;
+		}
+		.add-form button{
+			background: var(--sage);
+			color: #06170b;
+			border: none;
+			border-radius: 8px;
+			padding: 12px 18px;
+			font-size: 15px;
+			font-weight: 700;
+			cursor: pointer;
+		}
+		.add-form button:active{
+			transform: scale(0.98);
+		}
+
+		footer{
+			margin-top: 36px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+		}
+		.ghost-btn{
+			background: none;
+			border: 2px solid var(--card-line);
+			color: var(--ink-soft);
+			padding: 11px 16px;
+			border-radius: 20px;
+			font-size: 14px;
+			font-weight: 600;
+			cursor: pointer;
+		}
+		.ghost-btn:hover{
+			border-color: var(--sage);
+			color: var(--sage);
+		}
+		.manage-on{
+			border-color: var(--rust);
+			color: var(--rust);
+		}
+		.footer-group{
+			display: flex;
+			gap: 10px;
+		}
+
+		.loading{
+			text-align: center;
+			padding: 60px 0;
+			color: var(--ink-soft);
+			font-size: 15px;
+		}
+
+		@media (prefers-reduced-motion: reduce){
+			*{
+				transition: none !important;
+			}
+		}
+	</style>
+</head>
+<body>
+<div class="wrap" id="app">
+	<div class="loading">Loading list…</div>
+</div>
+
+<script>
+	const STORAGE_KEY = 'shift-checklist:tasks';
+	let tasks = [];
+	let manageMode = false;
+	let showAddFor = null;
+	let loaded = false;
+
+	function todayISO() {
+		const d = new Date();
+		return d.toISOString().slice(0, 10);
+	}
+
+	function fmtDate(iso) {
+		const d = new Date(iso + 'T00:00:00');
+		return d.toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
+	}
+
+	async function loadTasks() {
+		try {
+			const res = await window.storage.get(STORAGE_KEY, true);
+			tasks = res ? JSON.parse(res.value) : [];
+		} catch (e) {
+			tasks = [];
+		}
+		loaded = true;
+		render();
+	}
+
+	async function saveTasks() {
+		try {
+			await window.storage.set(STORAGE_KEY, JSON.stringify(tasks), true);
+		} catch (e) {
+			console.error('Save failed', e);
+		}
+	}
+
+	function addTask(text, date) {
+		if (!text.trim()) return;
+		tasks.push({
+			id: 't' + Date.now() + Math.random().toString(36).slice(2, 7),
+			text: text.trim(),
+			date: date || null,
+			done: false
+		});
+		saveTasks();
+		render();
+	}
+
+	function toggleDone(id) {
+		const t = tasks.find(t => t.id === id);
+		if (t) t.done = !t.done;
+		saveTasks();
+		render();
+	}
+
+	function deleteTask(id) {
+		tasks = tasks.filter(t => t.id !== id);
+		saveTasks();
+		render();
+	}
+
+	function clearCompleted() {
+		tasks.forEach(t => {
+			t.done = false;
+		});
+		saveTasks();
+		render();
+	}
+
+	function backupCSV() {
+		const rows = [['Task', 'Date', 'Done']];
+		tasks.forEach(t => {
+			rows.push([t.text, t.date || '', t.done ? 'Yes' : 'No']);
+		});
+		const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+		const blob = new Blob([csv], {type: 'text/csv'});
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = `checklist-backup-${todayISO()}.csv`;
+		document.body.appendChild(a);
+		a.click();
+		a.remove();
+		URL.revokeObjectURL(url);
+	}
+
+	function splitTasks() {
+		const today = todayISO();
+		const todayList = tasks.filter(t => !t.date || t.date <= today);
+		const upcoming = tasks.filter(t => t.date && t.date > today)
+		.sort((a, b) => a.date.localeCompare(b.date));
+		return {todayList, upcoming};
+	}
+
+	function progressRing(done, total) {
+		const pct = total === 0 ? 0 : done / total;
+		const r = 23, c = 2 * Math.PI * r;
+		const offset = c * (1 - pct);
+		return `
+		<div class="ring-wrap">
+			<svg width="60" height="60">
+				<circle cx="30" cy="30" r="${r}" stroke="#3D3D3B" stroke-width="6" fill="none"/>
+				<circle cx="30" cy="30" r="${r}" stroke="#8FD19E" stroke-width="6" fill="none"
+					stroke-dasharray="${c}" stroke-dashoffset="${offset}" stroke-linecap="round"/>
+			</svg>
+			<div class="ring-label">${done}/${total}</div>
+		</div>
+	`;
+	}
+
+	function taskRow(t, isOverdue) {
+		const doneClass = t.done ? 'done' : '';
+		let tag = '';
+		if (t.date) {
+			const cls = isOverdue ? 'overdue' : 'upcoming';
+			tag = `<span class="tag ${cls}">${fmtDate(t.date)}</span>`;
+		}
+		const delBtn = manageMode ? `<button class="del" onclick="deleteTask('${t.id}')" aria-label="Remove task: ${escapeHtml(t.text)}">×</button>` : '';
+		return `
+		<div class="row ${doneClass}">
+			<input type="checkbox" class="check" ${t.done ? 'checked' : ''} onchange="toggleDone('${t.id}')" aria-label="${escapeHtml(t.text)}${t.done ? ', done' : ', not done'}">
+			<div class="row-text">
+				<div class="label">${escapeHtml(t.text)}</div>
+				${tag}
+			</div>
+			${delBtn}
+		</div>
+	`;
+	}
+
+	function escapeHtml(s) {
+		const div = document.createElement('div');
+		div.textContent = s;
+		return div.innerHTML;
+	}
+
+	function addFormHtml(section) {
+		const open = showAddFor === section ? 'open' : '';
+		const dateField = section === 'today'
+			? ''
+			: `<input type="date" id="date-${section}" min="${todayISO()}" aria-label="Due date">`;
+		return `
+		<button class="add-toggle" onclick="toggleAddForm('${section}')" aria-expanded="${showAddFor === section}">+ Add task</button>
+		<div class="add-form ${open}" id="form-${section}">
+			<input type="text" id="text-${section}" placeholder="Task" aria-label="Task description">
+			<div class="add-form-row">
+				${dateField}
+				<button onclick="submitAdd('${section}')">Add</button>
+			</div>
+		</div>
+	`;
+	}
+
+	window.toggleAddForm = function (section) {
+		showAddFor = showAddFor === section ? null : section;
+		render();
+		setTimeout(() => {
+			const el = document.getElementById('text-' + section);
+			if (el) el.focus();
+		}, 0);
+	};
+
+	window.submitAdd = function (section) {
+		const textEl = document.getElementById('text-' + section);
+		const dateEl = document.getElementById('date-' + section);
+		const text = textEl ? textEl.value : '';
+		const date = dateEl ? dateEl.value : null;
+		addTask(text, section === 'upcoming' ? date : null);
+		showAddFor = null;
+	};
+
+	window.toggleDone = toggleDone;
+	window.deleteTask = deleteTask;
+	window.clearCompleted = clearCompleted;
+	window.backupCSV = backupCSV;
+	window.toggleManage = function () {
+		manageMode = !manageMode;
+		render();
+	};
+
+	function render() {
+		const app = document.getElementById('app');
+		if (!loaded) {
+			app.innerHTML = `<div class="loading">Loading list…</div>`;
+			return;
+		}
+		const {todayList, upcoming} = splitTasks();
+		const doneCount = todayList.filter(t => t.done).length;
+		const today = todayISO();
+
+		const todayRows = todayList.length
+			? todayList.map(t => taskRow(t, t.date && t.date < today && !t.done)).join('')
+			: `<div class="empty">Nothing yet.</div>`;
+
+		const upcomingRows = upcoming.length
+			? upcoming.map(t => taskRow(t, false)).join('')
+			: `<div class="empty">Nothing scheduled.</div>`;
+
+		app.innerHTML = `
+		<header>
+			<div>
+				<h1>Shift Checklist</h1>
+				<p class="sub">Shared list. No names attached.</p>
+			</div>
+			${progressRing(doneCount, todayList.length)}
+		</header>
+
+		<section aria-label="Today's tasks">
+			<div class="section-head">
+				<h2>Today</h2>
+				<span class="count">${doneCount}/${todayList.length} done</span>
+			</div>
+			<div class="card">
+				${todayRows}
+				${addFormHtml('today')}
+			</div>
+		</section>
+
+		<section aria-label="Upcoming tasks">
+			<div class="section-head">
+				<h2>Coming up</h2>
+			</div>
+			<div class="card">
+				${upcomingRows}
+				${addFormHtml('upcoming')}
+			</div>
+		</section>
+
+		<footer>
+			<button class="ghost-btn" onclick="clearCompleted()">Clear ticks</button>
+			<div class="footer-group">
+				<button class="ghost-btn" onclick="backupCSV()">Backup</button>
+				<button class="ghost-btn ${manageMode ? 'manage-on' : ''}" onclick="toggleManage()">
+					${manageMode ? 'Done' : 'Manage'}
+				</button>
+			</div>
+		</footer>
+	`;
+	}
+
+	loadTasks();
+</script>
+</body>
+</html>
