@@ -73,5 +73,15 @@
 </footer>
 
 <script async src="/js/main.js"></script>
+
+<template id="task">
+	<div class="row">
+		<input type="checkbox" onchange="toggleDone()">
+		<div>
+			<label></label>
+		</div>
+		<button class="del" onclick="deleteTask()">×</button>
+	</div>
+</template>
 </body>
 </html>

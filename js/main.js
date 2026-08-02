@@ -2,7 +2,7 @@ const STORAGE_KEY = 'shift-checklist:tasks';
 // HTML attributes.
 const nameTaskDue = 'due', nameTaskName = 'name';
 const idLoading = 'loading', idToday = 'today', idUpcoming = 'upcoming';
-const cssManageOn = 'manage-on';
+const cssManageOn = 'manage-on', cssOverdue = 'overdue';
 const cssVar = {delVisible: {name: '--del_visibility', true: 'visible', false: 'hidden'}};
 
 let tasks = [];
@@ -113,24 +113,33 @@ function progressRing(done, total) {
 	document.querySelector('#ring-label').textContent = `${done}/${total}`;
 }
 
-function taskRow(t, isOverdue) {
-	const doneClass = t.done ? 'done' : '';
-	let tag = '';
-	if (t.date) {
-		const cls = isOverdue ? 'overdue' : 'upcoming';
-		tag = `<span class="tag ${cls}">${fmtDate(t.date)}</span>`;
-	}
-	const delBtn = manageMode ? `<button class="del" onclick="deleteTask('${t.id}')" aria-label="Remove task: ${escapeHtml(t.text)}">×</button>` : '';
-	return `
-		<div class="row ${doneClass}">
-			<input type="checkbox" class="check" ${t.done ? 'checked' : ''} onchange="toggleDone('${t.id}')" aria-label="${escapeHtml(t.text)}${t.done ? ', done' : ', not done'}">
-			<div class="row-text">
-				<div class="label">${escapeHtml(t.text)}</div>
-				${tag}
-			</div>
-			${delBtn}
-		</div>
-	`;
+function taskRow(taskList, now, destination) {
+	const template = document.getElementById('task');
+	const fragment = document.createDocumentFragment();
+
+	taskList.forEach(t => {
+		const row = template.content.cloneNode(true).firstElementChild;
+		row.setAttribute('data-id', t.id);
+		row.querySelector('label').textContent = escapeHtml(t.text);
+
+		if (t.done) {
+			row.classList.add('done');
+			row.querySelector('[type=checkbox]').checked = true;
+		}
+
+		if (t.date) {
+			let tag = document.createElement('span');
+			tag.classList.add('tag');
+			if(t.date < now && !t.done) {
+				tag.classList.add(cssOverdue);
+			}
+			tag.textContent = fmtDate(t.date);
+			row.querySelector('div').appendChild(tag);
+		}
+
+		fragment.appendChild(row);
+	})
+	destination.replaceChildren(fragment);
 }
 
 function escapeHtml(s) {
@@ -172,13 +181,10 @@ function render() {
 	}
 	const {todayList, upcoming} = splitTasks();
 	const doneCount = todayList.filter(t => t.done).length;
-	const today = todayISO();
+	const now = todayISO();
 
-	const todayRows = todayList.map(t => taskRow(t, t.date && t.date < today && !t.done)).join('');
-	const upcomingRows = upcoming.map(t => taskRow(t, false)).join('');
-
-	document.getElementById(idToday).innerHTML = todayRows;
-	document.getElementById(idUpcoming).innerHTML = upcomingRows;
+	taskRow(todayList, now, document.getElementById(idToday));
+	taskRow(upcoming, now, document.getElementById(idUpcoming));
 	progressRing(doneCount, todayList.length);
 }
 

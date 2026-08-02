@@ -119,12 +119,12 @@ body > details{
 	gap: 14px;
 	padding: 16px;
 	border-bottom: 1px solid var(--card-line);
-}
-.row:last-child{
-	border-bottom: none;
+	&:last-child{
+		border-bottom: none;
+	}
 }
 
-.check{
+.row [type=checkbox]{
 	appearance: none;
 	-webkit-appearance: none;
 	width: 28px;
@@ -137,37 +137,36 @@ body > details{
 	cursor: pointer;
 	position: relative;
 	transition: background .15s, border-color .15s;
+	&:checked{
+		background: var(--sage);
+		border-color: var(--sage);
+		&::after{
+			content: '';
+			position: absolute;
+			left: 9px;
+			top: 4px;
+			width: 7px;
+			height: 13px;
+			border: solid #000;
+			border-width: 0 3px 3px 0;
+			transform: rotate(40deg);
+		}
+	}
 }
-.check:checked{
-	background: var(--sage);
-	border-color: var(--sage);
-}
-.check:checked::after{
-	content: '';
-	position: absolute;
-	left: 9px;
-	top: 4px;
-	width: 7px;
-	height: 13px;
-	border: solid #000;
-	border-width: 0 3px 3px 0;
-	transform: rotate(40deg);
-}
-.check:focus-visible, button:focus-visible, input:focus-visible{
+button:focus-visible, input:focus-visible{
 	outline: 3px solid var(--focus);
 	outline-offset: 2px;
 }
 
-.row-text{
+.row div{
 	flex: 1;
-	min-width: 0;
 }
-.row-text .label{
+.row label{
+	display: block;
 	font-size: 16px;
 	line-height: 1.45;
-	color: var(--ink);
 }
-.done .label{
+.done label{
 	color: var(--ink-soft);
 	text-decoration: line-through;
 	text-decoration-color: #8a8a85;
@@ -180,14 +179,12 @@ body > details{
 	border-radius: 20px;
 	font-weight: 700;
 	letter-spacing: 0.01em;
-}
-.tag.upcoming{
 	background: var(--ochre-bg);
 	color: var(--ochre);
-}
-.tag.overdue{
-	background: var(--rust-bg);
-	color: var(--rust);
+	&.overdue{
+		background: var(--rust-bg);
+		color: var(--rust);
+	}
 }
 
 .del{
@@ -211,9 +208,9 @@ body > details{
 	color: var(--ink-soft);
 	font-size: 15px;
 	font-style: italic;
-}
-.card-list:empty:before{
-	content: 'Nothing yet.';
+	&:before{
+		content: 'Nothing yet.';
+	}
 }
 .scheduled:empty:before{
 	content: 'Nothing scheduled.';
@@ -231,9 +228,9 @@ body > details{
 	list-style: none;
 	padding: 14px 16px;
 	border-top: 1px solid var(--card-line);
-}
-.card summary:before{
-	content: '+ Add task';
+	&:before{
+		content: '+ Add task';
+	}
 }
 details form{
 	display: flex;
