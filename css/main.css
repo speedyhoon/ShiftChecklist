@@ -93,6 +93,7 @@ section{
 	align-items: baseline;
 	justify-content: space-between;
 	margin-bottom: 10px;
+	color: var(--ink-soft);
 }
 .section-head h2{
 	font-family: 'Fraunces', serif;
@@ -100,11 +101,9 @@ section{
 	font-size: 18px;
 	margin: 0;
 	letter-spacing: 0.07em;
-	color: var(--ink-soft);
 }
 .count{
 	font-size: 14px;
-	color: var(--ink-soft);
 }
 
 .card{
