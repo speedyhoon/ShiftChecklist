@@ -301,15 +301,17 @@ footer button:hover{
 	border-color: var(--sage);
 	color: var(--sage);
 }
-.manage-btn:before{
-	content: 'Manage';
-}
-.manage-on:before{
-	content: 'Done';
-}
-.manage-on{
-	border-color: var(--rust);
-	color: var(--rust);
+.manage{
+	&:before{
+		content: 'Manage';
+	}
+	&.on{
+		&:before{
+			content: 'Done';
+		}
+		border-color: var(--rust);
+		color: var(--rust);
+	}
 }
 .footer-group{
 	display: flex;

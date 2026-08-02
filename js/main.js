@@ -1,8 +1,8 @@
-const STORAGE_KEY = 'shift-checklist:tasks';
+const STORAGE_KEY = 'shift-checklist:tasks', MANAGE_KEY = 'shift-checklist:manage';
 // HTML attributes.
 const nameTaskDue = 'due', nameTaskName = 'name';
 const idLoading = 'loading', idToday = 'today', idUpcoming = 'upcoming';
-const cssManageOn = 'manage-on', cssOverdue = 'overdue';
+const cssManage = '.manage', cssOn = 'on', cssOverdue = 'overdue';
 const cssVar = {delVisible: {name: '--del_visibility', true: 'visible', false: 'hidden'}};
 
 let tasks = [];
@@ -29,10 +29,13 @@ function fmtDate(iso) {
 }
 
 async function loadTasks() {
-	const data = localStorage.getItem(STORAGE_KEY)
+	const data = localStorage.getItem(STORAGE_KEY);
 	tasks = data ? JSON.parse(data) : [];
 
 	loaded = true;
+	manageMode = localStorage.getItem(MANAGE_KEY) === 'true';
+	showManage(document.querySelector(cssManage));
+	// showManage(document.queryClassName('manage'));
 	document.getElementById(idLoading).hidden = true;
 	document.querySelectorAll('details[hidden]').forEach(element => {
 		element.hidden = false;
@@ -171,9 +174,13 @@ window.submitAdd = function () {
 
 window.toggleManage = function () {
 	manageMode = !manageMode;
-	manageMode ? event.target.classList.add(cssManageOn) : event.target.classList.remove(cssManageOn);
-	document.documentElement.style.setProperty(cssVar.delVisible.name, cssVar.delVisible[manageMode]);
+	showManage(event.target);
+	localStorage.setItem(MANAGE_KEY, JSON.stringify(manageMode));
 };
+function showManage(element){
+	document.documentElement.style.setProperty(cssVar.delVisible.name, cssVar.delVisible[manageMode]);
+	manageMode ? element.classList.add(cssOn) : element.classList.remove(cssOn);
+}
 
 function render() {
 	if (!loaded) {
