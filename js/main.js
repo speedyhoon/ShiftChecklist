@@ -174,9 +174,7 @@ window.toggleManage = function (element) {
 };
 
 function render() {
-	const app = document.getElementById('app');
 	if (!loaded) {
-		app.innerHTML = `<div class="loading">Loading list…</div>`;
 		return;
 	}
 	const {todayList, upcoming} = splitTasks();
@@ -193,6 +191,7 @@ function render() {
 
 	progressRing(doneCount, todayList.length);
 
+	const app = document.getElementById('app');
 	app.innerHTML = `
 		<section aria-label="Today's tasks">
 			<div class="section-head">

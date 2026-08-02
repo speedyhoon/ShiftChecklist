@@ -313,11 +313,17 @@ footer button:hover{
 	gap: 10px;
 }
 
-.loading{
-	text-align: center;
+#app:empty{
+	position: relative;
 	padding: 60px 0;
+}
+#app:empty:before{
+	text-align: center;
+	content: 'Loading list…';
 	color: var(--ink-soft);
 	font-size: 15px;
+	position: absolute;
+	width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce){
