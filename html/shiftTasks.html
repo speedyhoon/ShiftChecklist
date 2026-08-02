@@ -36,7 +36,7 @@
 
 		<details>
 			<summary></summary>
-			<form onsubmit="submitAdd(this)">
+			<form onsubmit="submitAdd()">
 				<input name="name" placeholder="Task" required>
 				<div class="add-form-row">
 					<button>Add</button>
@@ -53,7 +53,7 @@
 
 		<details>
 			<summary></summary>
-			<form onsubmit="submitAdd(this)">
+			<form onsubmit="submitAdd()">
 				<input name="name" placeholder="Task" required>
 				<div class="add-form-row">
 					<input name="due" type="date">
@@ -68,7 +68,7 @@
 	<button onclick="clearCompleted()">Clear ticks</button>
 	<div class="footer-group">
 		<button onclick="backupCSV()">Backup</button>
-		<button class="manage-btn" onclick="toggleManage(this)"></button>
+		<button class="manage-btn" onclick="toggleManage()"></button>
 	</div>
 </footer>
 

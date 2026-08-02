@@ -3,6 +3,7 @@ const STORAGE_KEY = 'shift-checklist:tasks';
 const nameTaskDue = 'due', nameTaskName = 'name';
 const idLoading = 'loading', idToday = 'today', idUpcoming = 'upcoming';
 const cssManageOn = 'manage-on';
+const cssVar = {delVisible: {name: '--del_visibility', true: 'visible', false: 'hidden'}};
 
 let tasks = [];
 let manageMode = false;
@@ -55,13 +56,15 @@ function addTask(text, date) {
 	saveTasks();
 }
 
-window.toggleDone = function (id) {
+window.toggleDone = function () {
+	const id = event.target.parentElement.getAttribute('data-id');
 	const t = tasks.find(t => t.id === id);
 	if (t) t.done = !t.done;
 	saveTasks();
 }
 
-window.deleteTask = function (id) {
+window.deleteTask = function () {
+	const id = event.target.parentElement.getAttribute('data-id');
 	tasks = tasks.filter(t => t.id !== id);
 	saveTasks();
 }
@@ -149,17 +152,18 @@ document.querySelectorAll('.card details').forEach(element => {
 	});
 })
 
-window.submitAdd = function (form) {
+window.submitAdd = function () {
+	const form = event.target;
 	const dateElement = form.elements[nameTaskDue];
 	addTask(form.elements[nameTaskName].value, dateElement ? dateElement.value : null)
 	form.elements[nameTaskName].value = '';
 	event.preventDefault();
 };
 
-window.toggleManage = function (element) {
+window.toggleManage = function () {
 	manageMode = !manageMode;
-	manageMode ? element.classList.add(cssManageOn) : element.classList.remove(cssManageOn);
-	render();
+	manageMode ? event.target.classList.add(cssManageOn) : event.target.classList.remove(cssManageOn);
+	document.documentElement.style.setProperty(cssVar.delVisible.name, cssVar.delVisible[manageMode]);
 };
 
 function render() {
