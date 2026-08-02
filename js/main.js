@@ -20,8 +20,11 @@ function tomorrowISO() {
 }
 
 function fmtDate(iso) {
-	const d = new Date(iso + 'T00:00:00');
-	return d.toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
+	const d = new Date(iso + 'T00:00:00'), now = new Date(), options = {month: 'short', day: 'numeric'};
+	if (d.getFullYear() !== now.getFullYear()) {
+		options.year = '2-digit';
+	}
+	return d.toLocaleDateString(undefined, options);
 }
 
 async function loadTasks() {
