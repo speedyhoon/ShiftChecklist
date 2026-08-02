@@ -236,7 +236,7 @@ section{
 .add-form.open{
 	display: flex;
 }
-.add-form input[type='text']{
+.add-form input{
 	flex: 1;
 	border: 2px solid var(--card-line);
 	border-radius: 8px;
@@ -246,7 +246,7 @@ section{
 	background: #000;
 	color: var(--ink);
 }
-.add-form input[type='text']::placeholder{
+.add-form input::placeholder{
 	color: #7a7a75;
 }
 .add-form-row{

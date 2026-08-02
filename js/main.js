@@ -137,7 +137,7 @@ function addFormHtml(section) {
 	return `
 		<button class="add-toggle" onclick="toggleAddForm('${section}')" aria-expanded="${showAddFor === section}">+ Add task</button>
 		<div class="add-form ${open}" id="form-${section}">
-			<input type="text" id="text-${section}" placeholder="Task" aria-label="Task description">
+			<input id="text-${section}" placeholder="Task" aria-label="Task description">
 			<div class="add-form-row">
 				${dateField}
 				<button onclick="submitAdd('${section}')">Add</button>
