@@ -2,6 +2,7 @@ const STORAGE_KEY = 'shift-checklist:tasks';
 // HTML attributes.
 const nameTaskDue = 'due', nameTaskName = 'name';
 const idLoading = 'loading', idToday = 'today', idUpcoming = 'upcoming';
+const cssManageOn = 'manage-on';
 
 let tasks = [];
 let manageMode = false;
@@ -163,10 +164,7 @@ window.submitAdd = function (form) {
 
 window.toggleManage = function (element) {
 	manageMode = !manageMode;
-
-	const manageClass = 'manage-on';
-	manageMode ? element.classList.add(manageClass) : element.classList.remove(manageClass);
-
+	manageMode ? element.classList.add(cssManageOn) : element.classList.remove(cssManageOn);
 	render();
 };
 
