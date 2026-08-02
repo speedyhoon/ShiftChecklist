@@ -1,4 +1,8 @@
 const STORAGE_KEY = 'shift-checklist:tasks';
+// HTML attributes.
+const nameTaskDue = 'due', nameTaskName = 'name';
+const idLoading = 'loading', idToday = 'today', idUpcoming = 'upcoming';
+
 let tasks = [];
 let manageMode = false;
 let showAddFor = null;
@@ -28,6 +32,10 @@ async function loadTasks() {
 		tasks = [];
 	}
 	loaded = true;
+	document.getElementById(idLoading).hidden = true;
+	document.querySelectorAll('details[hidden]').forEach(element => {
+		element.hidden = false;
+	});
 	render();
 }
 
@@ -132,39 +140,25 @@ function escapeHtml(s) {
 	return div.innerHTML;
 }
 
-function addFormHtml(section) {
-	const open = showAddFor === section ? 'open' : '';
-	const dateField = section === 'today'
-		? ''
-		: `<input type="date" id="date-${section}" min="${todayISO()}" value="${tomorrowISO()}" aria-label="Due date">`;
-	return `
-		<button class="add-toggle" onclick="toggleAddForm('${section}')" aria-expanded="${showAddFor === section}">+ Add task</button>
-		<div class="add-form ${open}" id="form-${section}">
-			<input id="text-${section}" placeholder="Task" aria-label="Task description">
-			<div class="add-form-row">
-				${dateField}
-				<button onclick="submitAdd('${section}')">Add</button>
-			</div>
-		</div>
-	`;
-}
+document.getElementsByName(nameTaskDue).forEach(element => {
+	element.min = todayISO();
+	element.value = tomorrowISO();
+})
 
-window.toggleAddForm = function (section) {
-	showAddFor = showAddFor === section ? null : section;
-	render();
-	setTimeout(() => {
-		const el = document.getElementById('text-' + section);
-		if (el) el.focus();
-	}, 0);
-};
+document.querySelectorAll('.card details').forEach(element => {
+	element.addEventListener('toggle', () => {
+		if (element.open) {
+			element.querySelector('form').elements[0].focus();
+		}
+	});
+})
 
-window.submitAdd = function (section) {
-	const textEl = document.getElementById('text-' + section);
-	const dateEl = document.getElementById('date-' + section);
-	const text = textEl ? textEl.value : '';
-	const date = dateEl ? dateEl.value : null;
-	addTask(text, section === 'upcoming' ? date : null);
+window.submitAdd = function (form) {
+	const dateElement = form.elements[nameTaskDue];
+	addTask(form.elements[nameTaskName].value, dateElement ? dateElement.value : null)
+	form.elements[nameTaskName].value = '';
 	showAddFor = null;
+	event.preventDefault();
 };
 
 window.toggleManage = function (element) {
@@ -187,31 +181,9 @@ function render() {
 	const todayRows = todayList.map(t => taskRow(t, t.date && t.date < today && !t.done)).join('');
 	const upcomingRows = upcoming.map(t => taskRow(t, false)).join('');
 
+	document.getElementById(idToday).innerHTML = todayRows;
+	document.getElementById(idUpcoming).innerHTML = upcomingRows;
 	progressRing(doneCount, todayList.length);
-
-	const app = document.getElementById('app');
-	app.innerHTML = `
-		<section aria-label="Today's tasks">
-			<div class="section-head">
-				<h2>TODAY</h2>
-				<span class="count">${doneCount}/${todayList.length} done</span>
-			</div>
-			<div class="card">
-				<div class="card-list">${todayRows}</div>
-				${addFormHtml('today')}
-			</div>
-		</section>
-
-		<section aria-label="Upcoming tasks">
-			<div class="section-head">
-				<h2>COMING UP</h2>
-			</div>
-			<div class="card">
-				<div class="card-list scheduled">${upcomingRows}</div>
-				${addFormHtml('upcoming')}
-			</div>
-		</section>
-	`;
 }
 
 loadTasks();

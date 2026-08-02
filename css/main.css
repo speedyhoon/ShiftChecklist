@@ -85,25 +85,25 @@ h1{
 	color: var(--sage);
 }
 
-section{
+body > details{
 	margin-top: 32px;
-}
-.section-head{
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	margin-bottom: 10px;
-	color: var(--ink-soft);
-}
-.section-head h2{
-	font-family: 'Fraunces', serif;
-	font-weight: 600;
-	font-size: 18px;
-	margin: 0;
-	letter-spacing: 0.07em;
-}
-.count{
-	font-size: 14px;
+	> summary{
+		cursor: pointer;
+		margin-bottom: 10px;
+		color: var(--ink-soft);
+		& h2{
+			display: inline;
+			font-family: 'Fraunces', serif;
+			font-weight: 600;
+			font-size: 18px;
+			margin: 0;
+			letter-spacing: 0.07em;
+		}
+		& .count{
+			float: right;
+			font-size: 14px;
+		}
+	}
 }
 
 .card{
@@ -212,13 +212,13 @@ section{
 	font-style: italic;
 }
 .card-list:empty:before{
-	content: "Nothing yet.";
+	content: 'Nothing yet.';
 }
 .scheduled:empty:before{
-	content: "Nothing scheduled.";
+	content: 'Nothing scheduled.';
 }
 
-.add-toggle{
+.card summary{
 	width: 100%;
 	text-align: left;
 	background: none;
@@ -227,20 +227,21 @@ section{
 	font-weight: 700;
 	font-size: 15px;
 	cursor: pointer;
+	list-style: none;
 	padding: 14px 16px;
 	border-top: 1.5px solid var(--card-line);
 }
-.add-form{
-	display: none;
+.card summary:before{
+	content: '+ Add task';
+}
+details form{
+	display: flex;
 	padding: 14px 16px;
 	border-top: 1.5px solid var(--card-line);
 	gap: 10px;
 	flex-direction: column;
 }
-.add-form.open{
-	display: flex;
-}
-.add-form input{
+form input{
 	flex: 1;
 	border: 2px solid var(--card-line);
 	border-radius: 8px;
@@ -250,14 +251,14 @@ section{
 	background: #000;
 	color: var(--ink);
 }
-.add-form input::placeholder{
+form input::placeholder{
 	color: #7a7a75;
 }
 .add-form-row{
 	display: flex;
 	gap: 10px;
 }
-.add-form input[type='date']{
+form input[type='date']{
 	border: 2px solid var(--card-line);
 	border-radius: 8px;
 	padding: 10px;
@@ -267,7 +268,7 @@ section{
 	background: #000;
 	color-scheme: dark;
 }
-.add-form button{
+form button{
 	background: var(--sage);
 	color: #06170b;
 	border: none;
@@ -277,7 +278,7 @@ section{
 	font-weight: 700;
 	cursor: pointer;
 }
-.add-form button:active{
+form button:active{
 	transform: scale(0.98);
 }
 
@@ -317,17 +318,11 @@ footer button:hover{
 	gap: 10px;
 }
 
-#app:empty{
-	position: relative;
+#loading{
 	padding: 60px 0;
-}
-#app:empty:before{
 	text-align: center;
-	content: 'Loading list…';
 	color: var(--ink-soft);
 	font-size: 15px;
-	position: absolute;
-	width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce){

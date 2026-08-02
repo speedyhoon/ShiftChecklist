@@ -23,7 +23,46 @@
 	</div>
 </header>
 
-<div id="app"></div>
+<div id="loading">Loading list…</div>
+
+<details open hidden>
+	<summary>
+		<h2>TODAY</h2>
+		<span class="count">0/0 done</span>
+	</summary>
+
+	<div class="card">
+		<div class="card-list" id="today"></div>
+
+		<details>
+			<summary></summary>
+			<form onsubmit="submitAdd(this)">
+				<input name="name" placeholder="Task" required>
+				<div class="add-form-row">
+					<button>Add</button>
+				</div>
+			</form>
+		</details>
+	</div>
+</details>
+
+<details open hidden>
+	<summary><h2>COMING UP</h2></summary>
+	<div class="card">
+		<div class="card-list scheduled" id="upcoming"></div>
+
+		<details>
+			<summary></summary>
+			<form onsubmit="submitAdd(this)">
+				<input name="name" placeholder="Task" required>
+				<div class="add-form-row">
+					<input name="due" type="date">
+					<button>Add</button>
+				</div>
+			</form>
+		</details>
+	</div>
+</details>
 
 <footer>
 	<button onclick="clearCompleted()">Clear ticks</button>
