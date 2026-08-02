@@ -178,13 +178,8 @@ function render() {
 	const doneCount = todayList.filter(t => t.done).length;
 	const today = todayISO();
 
-	const todayRows = todayList.length
-		? todayList.map(t => taskRow(t, t.date && t.date < today && !t.done)).join('')
-		: `<div class="empty">Nothing yet.</div>`;
-
-	const upcomingRows = upcoming.length
-		? upcoming.map(t => taskRow(t, false)).join('')
-		: `<div class="empty">Nothing scheduled.</div>`;
+	const todayRows = todayList.map(t => taskRow(t, t.date && t.date < today && !t.done)).join('');
+	const upcomingRows = upcoming.map(t => taskRow(t, false)).join('');
 
 	progressRing(doneCount, todayList.length);
 
@@ -196,7 +191,7 @@ function render() {
 				<span class="count">${doneCount}/${todayList.length} done</span>
 			</div>
 			<div class="card">
-				${todayRows}
+				<div class="card-list">${todayRows}</div>
 				${addFormHtml('today')}
 			</div>
 		</section>
@@ -206,7 +201,7 @@ function render() {
 				<h2>Coming up</h2>
 			</div>
 			<div class="card">
-				${upcomingRows}
+				<div class="card-list scheduled">${upcomingRows}</div>
 				${addFormHtml('upcoming')}
 			</div>
 		</section>

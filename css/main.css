@@ -207,11 +207,17 @@ section{
 	color: var(--rust);
 }
 
-.empty{
+.card-list:empty{
 	padding: 24px 16px;
 	color: var(--ink-soft);
 	font-size: 15px;
 	font-style: italic;
+}
+.card-list:empty:before{
+	content: "Nothing yet.";
+}
+.scheduled:empty:before{
+	content: "Nothing scheduled.";
 }
 
 .add-toggle{
