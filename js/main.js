@@ -95,16 +95,12 @@ function progressRing(done, total) {
 	const pct = total === 0 ? 0 : done / total;
 	const r = 23, c = 2 * Math.PI * r;
 	const offset = c * (1 - pct);
-	return `
-		<div class="ring-wrap">
-			<svg width="60" height="60">
-				<circle cx="30" cy="30" r="${r}" stroke="#3D3D3B" stroke-width="6" fill="none"/>
-				<circle cx="30" cy="30" r="${r}" stroke="#8FD19E" stroke-width="6" fill="none"
-					stroke-dasharray="${c}" stroke-dashoffset="${offset}" stroke-linecap="round"/>
-			</svg>
-			<div class="ring-label">${done}/${total}</div>
-		</div>
-	`;
+
+	const progress = document.querySelector('#progress');
+	progress.setAttribute('stroke-dasharray', c.toString());
+	progress.setAttribute('stroke-dashoffset', offset.toString());
+
+	document.querySelector('#ring-label').textContent = `${done}/${total}`;
 }
 
 function taskRow(t, isOverdue) {
@@ -195,15 +191,9 @@ function render() {
 		? upcoming.map(t => taskRow(t, false)).join('')
 		: `<div class="empty">Nothing scheduled.</div>`;
 
-	app.innerHTML = `
-		<header>
-			<div>
-				<h1>Shift Checklist</h1>
-				<p class="sub">Shared list. No names attached.</p>
-			</div>
-			${progressRing(doneCount, todayList.length)}
-		</header>
+	progressRing(doneCount, todayList.length);
 
+	app.innerHTML = `
 		<section aria-label="Today's tasks">
 			<div class="section-head">
 				<h2>Today</h2>

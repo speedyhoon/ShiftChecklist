@@ -7,8 +7,23 @@
 	<link href="/css/font.css" rel="stylesheet">
 	<link href="/css/main.css" rel="stylesheet">
 </head>
-<body>
-<div class="wrap" id="app">
+<body class="wrap">
+<header>
+	<div>
+		<h1>Shift Checklist</h1>
+		<p class="sub">Shared list. No names attached.</p>
+	</div>
+
+	<div class="ring-wrap">
+		<svg>
+			<circle r="23"></circle>
+			<circle id="progress" r="23"></circle>
+		</svg>
+		<div id="ring-label"></div>
+	</div>
+</header>
+
+<div id="app">
 	<div class="loading">Loading list…</div>
 </div>
 
